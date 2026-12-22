@@ -26,14 +26,14 @@ jobs:
       # taps this repository (homebrew-* repo) at the checked-out commit
       - uses: Homebrew/actions/setup-homebrew@main
       - name: Trust this tap
-        run: brew trust --tap fclairamb/tap
+        run: brew trust --tap solidping/tap
       - name: Style
-        run: brew style fclairamb/tap
+        run: brew style solidping/tap
       - name: Audit
-        run: brew audit --strict --formula fclairamb/tap/solidping fclairamb/tap/solidping-client
+        run: brew audit --strict --formula solidping/tap/solidping solidping/tap/solidping-client
       - name: Install and test
         run: |
           for f in solidping solidping-client; do
-            brew install --formula "fclairamb/tap/$f"
-            brew test "fclairamb/tap/$f"
+            brew install --formula "solidping/tap/$f"
+            brew test "solidping/tap/$f"
           done
