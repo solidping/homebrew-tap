@@ -15,7 +15,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          tag="$(gh release view -R fclairamb/solidping --json tagName -q .tagName)"
+          tag="$(gh release view -R solidping/solidping --json tagName -q .tagName)"
           ver="${tag#v}"
           bumped=()
           # formula file : release asset prefix (assets are <prefix>-<os>-<arch>.gz,
@@ -26,7 +26,7 @@ jobs:
             # the version is scanned from the release urls (an explicit `version` fails `brew audit --strict`)
             current="$(sed -n 's#.*/releases/download/v\([0-9.]*\)/.*#\1#p' "$formula" | sort -u)"
             [[ "$ver" != "$current" ]] || { echo "$formula up to date ($ver)"; continue; }
-            gh release download "$tag" -R fclairamb/solidping -p "$prefix-checksums.txt" --clobber
+            gh release download "$tag" -R solidping/solidping -p "$prefix-checksums.txt" --clobber
             for asset in darwin-arm64 darwin-amd64 linux-arm64 linux-amd64; do
               sum="$(grep " $prefix-$asset.gz\$" "$prefix-checksums.txt" | cut -d' ' -f1)"
               [[ -n "$sum" ]] || { echo "no checksum for $prefix-$asset"; exit 1; }
